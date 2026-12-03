@@ -72,7 +72,7 @@ public static class As2
 
             as2.MDNTo = connection.MdnReceiver;
 
-            if (connection.EncryptMessage || connection.SignMessage)
+            if (connection.EncryptMessage)
             {
                 as2.RecipientCerts.Add(new Certificate(connection.ReceiverCertificatePath));
             }
@@ -110,17 +110,19 @@ public static class As2
                 IsMdnPending = options.MdnMode == MdnMode.Async,
                 MdnStatus = options.MdnMode == MdnMode.Async
                     ? "Async MDN requested - MDN will be sent to: " + options.AsyncMdnUrl
-                    : mdn.MDN.Split("\r\n")
-                        .FirstOrDefault(l => l.StartsWith("Disposition:", StringComparison.OrdinalIgnoreCase))?.Trim(),
+                    : (mdn.MDN ?? string.Empty).Split('\n')
+                        .Select(l => l.Trim())
+                        .FirstOrDefault(l => l.StartsWith("Disposition:", StringComparison.OrdinalIgnoreCase)),
                 MdnMessage = options.MdnMode == MdnMode.Async ? "MDN delivery pending" : mdn.Message,
                 MdnIntegrityCheck = options.MdnMode == MdnMode.Async ? null : mdn.MICValue,
+                Error = null,
             };
 
             return result;
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            return ErrorHandler.Handle(e, options.ThrowErrorOnFailure, options.ErrorMessageOnFailure);
+            return ex.Handle(options);
         }
     }
 
