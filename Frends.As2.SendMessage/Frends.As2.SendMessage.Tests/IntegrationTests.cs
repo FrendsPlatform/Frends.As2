@@ -28,7 +28,7 @@ public class IntegrationTests
         con.SignMessage = true;
 
         var result = await As2.SendMessage(TestSetup.Input(), con, TestSetup.Options(), CancellationToken.None);
-        Assert.That(result.Success, Is.True);
+        Assert.That(result.Success, Is.True, result.Error?.Message);
     }
 
     [Test]
@@ -40,7 +40,7 @@ public class IntegrationTests
 
         var result = await As2.SendMessage(TestSetup.Input(), con, TestSetup.Options(), CancellationToken.None);
 
-        Assert.That(result.Success, Is.True);
+        Assert.That(result.Success, Is.True, result.Error?.Message);
     }
 
     [Test]

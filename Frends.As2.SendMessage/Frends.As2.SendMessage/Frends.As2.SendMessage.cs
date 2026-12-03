@@ -71,7 +71,8 @@ public static class As2
 
             as2.MDNTo = connection.MdnReceiver;
 
-            if (connection.EncryptMessage)
+            if (connection.EncryptMessage ||
+                (connection.SignMessage && !string.IsNullOrWhiteSpace(connection.ReceiverCertificatePath)))
             {
                 as2.RecipientCerts.Add(new Certificate(connection.ReceiverCertificatePath));
             }
@@ -82,7 +83,8 @@ public static class As2
                 as2.SigningCert =
                     new Certificate(CertStoreTypes.cstAuto, connection.SenderCertificatePath, password, "*");
             }
-            else
+
+            if (!connection.SignMessage || string.IsNullOrWhiteSpace(connection.ReceiverCertificatePath))
             {
                 as2.MDNOptions = string.Empty;
             }
