@@ -1,0 +1,18 @@
+# Use this workflow only to release manually without tests.
+name: SendMessage quick release
+permissions:
+  contents: write
+
+on:
+  workflow_dispatch:
+
+jobs:
+  quick_release:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      workflow_mode: release
+      os: lin
+      workdir: Frends.As2.SendMessage
+    secrets:
+      badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_FEED_API_KEY }}

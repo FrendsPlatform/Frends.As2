@@ -32,6 +32,18 @@ public class IntegrationTests
     }
 
     [Test]
+    public async Task ShouldSendSignedMessageWithoutReceiverCertificate()
+    {
+        var con = TestSetup.Connection();
+        con.SignMessage = true;
+        con.ReceiverCertificatePath = null;
+
+        var result = await As2.SendMessage(TestSetup.Input(), con, TestSetup.Options(), CancellationToken.None);
+
+        Assert.That(result.Success, Is.True);
+    }
+
+    [Test]
     public async Task ShouldSendEncryptedMessage()
     {
         var con = TestSetup.Connection();
