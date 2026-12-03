@@ -29,13 +29,13 @@ You can install the Task via Frends UI Task View.
 
 ```bash
 # Start the OpenAS2 container
-docker-compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml up -d
+docker compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml up -d
 
 # Run the tests
 dotnet test
 
 # Optional: Stop the container after testing
-docker-compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml down
+docker compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml down
 ```
 
 ### Create a NuGet package
