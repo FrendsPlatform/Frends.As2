@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.3.0] - 2026-12-03
+
+### Added
+
+- Task now also targets net10.0.
+
+### Fixed
+
+- Fixed a resource leak where the AS2 receiver was not released after the Task finished.
+
 ## [1.2.0] - 2026-10-09
 
 ### Fixed
