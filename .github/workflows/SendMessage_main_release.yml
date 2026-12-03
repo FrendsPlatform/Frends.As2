@@ -22,3 +22,5 @@ jobs:
     secrets:
       badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
       target_feed_api_key: ${{ secrets.TASKS_FEED_API_KEY }}
+      source_feed_api_key: ${{ secrets.BUILD_TIME_NUGET_FEED_API_KEY }}
+      source_feed_url: ${{ secrets.BUILD_TIME_NUGET_FEED_URL }}
