@@ -11,6 +11,7 @@
 - Fixed an issue where the Task could fail when a synchronous MDN was missing, empty or used plain line endings.
 - Fixed an issue where signing a message without encryption required a receiver certificate.
 - Fixed error handling so that the original error is preserved as the inner exception and no empty line is added to the error message.
+- Update dependencies to latest versions to fix security vulnerabilities.
 
 ## [1.2.0] - 2026-09-23
 
