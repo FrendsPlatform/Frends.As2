@@ -28,7 +28,19 @@ public class IntegrationTests
         con.SignMessage = true;
 
         var result = await As2.SendMessage(TestSetup.Input(), con, TestSetup.Options(), CancellationToken.None);
-        Assert.That(result.Success, Is.True);
+        Assert.That(result.Success, Is.True, result.Error?.Message);
+    }
+
+    [Test]
+    public async Task ShouldSendSignedMessageWithoutReceiverCertificate()
+    {
+        var con = TestSetup.Connection();
+        con.SignMessage = true;
+        con.ReceiverCertificatePath = null;
+
+        var result = await As2.SendMessage(TestSetup.Input(), con, TestSetup.Options(), CancellationToken.None);
+
+        Assert.That(result.Success, Is.True, result.Error?.Message);
     }
 
     [Test]

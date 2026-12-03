@@ -1,0 +1,26 @@
+name: SendMessage test publish
+permissions:
+  contents: read
+
+on:
+  push:
+    branches-ignore:
+      - main
+    paths:
+      - 'Frends.As2.SendMessage/**'
+      - '.github/workflows/SendMessage*.yml'
+  workflow_dispatch:
+
+jobs:
+  test_publish:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      workflow_mode: work
+      os: lin
+      workdir: Frends.As2.SendMessage
+      pretest_command: docker compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml up -d
+    secrets:
+      badge_service_api_key: ${{ secrets.BADGE_SERVICE_API_KEY }}
+      target_feed_api_key: ${{ secrets.TASKS_TEST_FEED_API_KEY }}
+      source_feed_api_key: ${{ secrets.BUILD_TIME_NUGET_FEED_API_KEY }}
+      source_feed_url: ${{ secrets.BUILD_TIME_NUGET_FEED_URL }}

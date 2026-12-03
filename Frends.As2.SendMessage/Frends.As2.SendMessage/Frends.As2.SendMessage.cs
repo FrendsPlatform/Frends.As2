@@ -1,7 +1,6 @@
-﻿using System;
+using System;
 using System.ComponentModel;
 using System.IO;
-using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
 using Frends.As2.SendMessage.Definitions;
@@ -72,7 +71,8 @@ public static class As2
 
             as2.MDNTo = connection.MdnReceiver;
 
-            if (connection.EncryptMessage || connection.SignMessage)
+            if (connection.EncryptMessage ||
+                (connection.SignMessage && !string.IsNullOrWhiteSpace(connection.ReceiverCertificatePath)))
             {
                 as2.RecipientCerts.Add(new Certificate(connection.ReceiverCertificatePath));
             }
@@ -83,7 +83,8 @@ public static class As2
                 as2.SigningCert =
                     new Certificate(CertStoreTypes.cstAuto, connection.SenderCertificatePath, password, "*");
             }
-            else
+
+            if (!connection.SignMessage || string.IsNullOrWhiteSpace(connection.ReceiverCertificatePath))
             {
                 as2.MDNOptions = string.Empty;
             }
@@ -110,17 +111,17 @@ public static class As2
                 IsMdnPending = options.MdnMode == MdnMode.Async,
                 MdnStatus = options.MdnMode == MdnMode.Async
                     ? "Async MDN requested - MDN will be sent to: " + options.AsyncMdnUrl
-                    : mdn.MDN.Split("\r\n")
-                        .FirstOrDefault(l => l.StartsWith("Disposition:", StringComparison.OrdinalIgnoreCase))?.Trim(),
+                    : MdnStatusParser.GetDisposition(mdn.MDN),
                 MdnMessage = options.MdnMode == MdnMode.Async ? "MDN delivery pending" : mdn.Message,
                 MdnIntegrityCheck = options.MdnMode == MdnMode.Async ? null : mdn.MICValue,
+                Error = null,
             };
 
             return result;
         }
-        catch (Exception e)
+        catch (Exception ex)
         {
-            return ErrorHandler.Handle(e, options.ThrowErrorOnFailure, options.ErrorMessageOnFailure);
+            return ex.Handle(options);
         }
     }
 
