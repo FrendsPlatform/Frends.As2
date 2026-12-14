@@ -1,4 +1,4 @@
-﻿namespace Frends.As2.SendMessage.Definitions;
+namespace Frends.As2.SendMessage.Definitions;
 
 /// <summary>
 /// Specifies how the AS2 MDN (Message Disposition Notification) should be handled.

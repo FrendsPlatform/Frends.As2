@@ -1,4 +1,4 @@
-﻿namespace Frends.As2.SendMessage.Definitions;
+namespace Frends.As2.SendMessage.Definitions;
 
 /// <summary>
 /// Request header.
