@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Net;
 using System.Net.Security;
@@ -113,7 +113,8 @@ public static class TestSetup
             new SslClientAuthenticationOptions
             {
                 TargetHost = "localhost",
-            }, token);
+            },
+            token);
 
         return new X509Certificate2(ssl.RemoteCertificate);
     }
