@@ -5,6 +5,7 @@
 ### Added
 
 - Added `PayloadType` option (`Text` or `Binary`) and `PayloadBytes` result property, so binary payloads (e.g. PDF, images, archives) can be received without corruption.
+- update minor dependencies to latest versions to avoid vulnerabilities.
 
 ### Changed
 

@@ -134,6 +134,7 @@ public class IntegrationTest
             await As2.ValidateAndParsePayload(input, connection, TestSetup.DefaultOptions(), CancellationToken.None);
 
         Assert.That(result.Success, Is.False);
+
         // The message is platform-dependent (Windows vs. Linux runners)
         Assert.That(
             result.Error.Message,

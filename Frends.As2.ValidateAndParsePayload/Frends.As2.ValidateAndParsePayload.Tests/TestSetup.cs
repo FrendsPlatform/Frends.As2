@@ -77,7 +77,11 @@ public static class TestSetup
             context.Response.StatusCode = 200;
             context.Response.Close();
 
-            return new Input { Headers = headers, Body = ms.ToArray() };
+            return new Input
+            {
+                Headers = headers,
+                Body = ms.ToArray(),
+            };
         });
 
         using var as2 = NSoftware.Activation.NSoftware.ActivateAs2Sender();
@@ -101,7 +105,11 @@ public static class TestSetup
         if (encrypt)
             as2.RecipientCerts.Add(new Certificate(Path.Combine(AppContext.BaseDirectory, "certs", "receiver.pem")));
 
-        as2.EDIData = new EDIData { EDIType = contentType, DataB = data };
+        as2.EDIData = new EDIData
+        {
+            EDIType = contentType,
+            DataB = data,
+        };
         await as2.Post();
 
         return await captured;
