@@ -96,7 +96,12 @@ public static class As2
 
             as2.EDIData = new EDIData();
             as2.EDIData.EDIType = connection.ContentTypeHeader;
-            as2.EDIData.Data = await File.ReadAllTextAsync(input.MessageFilePath, cancellationToken);
+
+            if (input.FileType == FileType.Binary)
+                as2.EDIData.DataB = await File.ReadAllBytesAsync(input.MessageFilePath, cancellationToken);
+            else
+                as2.EDIData.Data = await File.ReadAllTextAsync(input.MessageFilePath, cancellationToken);
+
             as2.LogDirectory = "logs";
 
             await as2.Post(cancellationToken);

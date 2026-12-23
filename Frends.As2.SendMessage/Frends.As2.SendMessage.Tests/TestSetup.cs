@@ -67,6 +67,38 @@ public static class TestSetup
         return Convert.ToBase64String(certificate.Export(X509ContentType.Cert));
     }
 
+    public static string InboxFilePath(string messageId) => Path.Combine(
+        ProjectDirectory(),
+        "docker",
+        "data",
+        "Sender-Receiver",
+        "inbox",
+        messageId.Trim('<', '>'));
+
+    public static async Task<byte[]> ReadReceivedFileAsync(string messageId)
+    {
+        var path = InboxFilePath(messageId);
+
+        for (var i = 0; i < 50; i++)
+        {
+            if (File.Exists(path))
+            {
+                try
+                {
+                    return await File.ReadAllBytesAsync(path);
+                }
+                catch (IOException)
+                {
+                    // The server may still be writing the file.
+                }
+            }
+
+            await Task.Delay(200);
+        }
+
+        return null;
+    }
+
     public static Options Options() => new()
     {
         ThrowErrorOnFailure = false,
@@ -101,6 +133,15 @@ public static class TestSetup
             listener.Stop();
             listener.Close();
         }
+    }
+
+    private static string ProjectDirectory()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null && !File.Exists(Path.Combine(dir.FullName, "Frends.As2.SendMessage.Tests.csproj")))
+            dir = dir.Parent;
+
+        return dir?.FullName ?? throw new DirectoryNotFoundException("Test project directory not found.");
     }
 
     private static async Task<X509Certificate2> GetOpenAs2ServerCertificateAsync(CancellationToken token)
