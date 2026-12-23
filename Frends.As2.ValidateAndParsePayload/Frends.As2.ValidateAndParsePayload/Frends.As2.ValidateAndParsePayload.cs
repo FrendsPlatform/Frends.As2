@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
@@ -25,7 +25,7 @@ public static class As2
     /// <param name="options">Additional parameters.</param>
     /// <param name="cancellationToken">A cancellation token provided by Frends Platform.</param>
     /// <returns>object {
-    /// bool Success, string Payload, string As2From, string As2To, string MessageId, MdnData MdnReceipt, object Error { string Message, Exception AdditionalInfo } }</returns>
+    /// bool Success, string Payload, byte[] PayloadBytes, string As2From, string As2To, string MessageId, MdnData MdnReceipt, object Error { string Message, Exception AdditionalInfo } }</returns>
     public static async Task<Result> ValidateAndParsePayload(
         [PropertyTab] Input input,
         [PropertyTab] Connection connection,
@@ -57,13 +57,16 @@ public static class As2
 
             await as2.ProcessRequest(cancellationToken);
 
+            var isBinary = options.PayloadType == PayloadType.Binary;
+
             return new Result
             {
                 Success = true,
                 As2From = as2.AS2From,
                 As2To = as2.AS2To,
                 MessageId = as2.MessageId,
-                Payload = as2.EDIData?.Data,
+                Payload = isBinary ? string.Empty : as2.EDIData?.Data ?? string.Empty,
+                PayloadBytes = isBinary ? as2.EDIData?.DataB ?? [] : [],
                 MdnReceipt = new MdnData
                 {
                     Headers = as2.MDNReceipt.Headers,

@@ -1,6 +1,7 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using Frends.As2.ValidateAndParsePayload.Definitions;
@@ -27,6 +28,63 @@ public class IntegrationTest
 
         Assert.That(result.Success, Is.True);
         Assert.That(result.Payload, Is.EqualTo("This is a nice test message :)"));
+        Assert.That(result.PayloadBytes, Is.Empty);
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public async Task Should_Return_Only_PayloadBytes_When_PayloadType_Is_Binary(bool signAndEncrypt)
+    {
+        var data = TestSetup.BinaryData();
+        var input = await TestSetup.CreateInput(data, "application/pdf", signAndEncrypt, signAndEncrypt);
+        var connection = TestSetup.DefaultConnection();
+        connection.RequireSigned = signAndEncrypt;
+        connection.RequireEncrypted = signAndEncrypt;
+        var options = TestSetup.DefaultOptions();
+        options.PayloadType = PayloadType.Binary;
+
+        var result = await As2.ValidateAndParsePayload(input, connection, options, CancellationToken.None);
+
+        Assert.That(result.Success, Is.True, result.Error?.Message);
+        Assert.That(result.PayloadBytes, Is.EqualTo(data));
+        Assert.That(result.Payload, Is.Empty);
+    }
+
+    [Test]
+    public async Task Should_Return_Only_Payload_When_PayloadType_Is_Text()
+    {
+        var input = await TestSetup.CreateInput(Encoding.UTF8.GetBytes("Hello, wÃ¶rld"), "text/plain", false, false);
+        var options = TestSetup.DefaultOptions();
+        options.PayloadType = PayloadType.Text;
+
+        var result = await As2.ValidateAndParsePayload(
+            input,
+            TestSetup.DefaultConnection(),
+            options,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True, result.Error?.Message);
+        Assert.That(result.Payload, Is.EqualTo("Hello, wÃ¶rld"));
+        Assert.That(result.PayloadBytes, Is.Empty);
+    }
+
+    [Test]
+    public async Task Should_Corrupt_Binary_Payload_When_PayloadType_Is_Text()
+    {
+        var data = TestSetup.BinaryData();
+        var input = await TestSetup.CreateInput(data, "application/pdf", false, false);
+        var options = TestSetup.DefaultOptions();
+        options.PayloadType = PayloadType.Text;
+
+        var result = await As2.ValidateAndParsePayload(
+            input,
+            TestSetup.DefaultConnection(),
+            options,
+            CancellationToken.None);
+
+        Assert.That(result.Success, Is.True, result.Error?.Message);
+        Assert.That(result.PayloadBytes, Is.Empty);
+        Assert.That(Encoding.UTF8.GetBytes(result.Payload), Is.Not.EqualTo(data));
     }
 
     [Test]
