@@ -24,6 +24,7 @@ jobs:
   pipeline:
     uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
     with:
+      use_frends_sources: true
       workflow_mode: ${{ inputs.workflow_mode }}
       os: lin
       workdir: Frends.As2.SendMessage
