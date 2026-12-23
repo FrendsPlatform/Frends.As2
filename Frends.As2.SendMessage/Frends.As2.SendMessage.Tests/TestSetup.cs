@@ -60,9 +60,12 @@ public static class TestSetup
 
     public static string GetSenderCertificateBase64()
     {
-        using var certificate = new X509Certificate2(
-            Path.Combine(AppContext.BaseDirectory, "certs", "sender.pfx"),
-            "sender123");
+        var certificatePath = Path.Combine(AppContext.BaseDirectory, "certs", "sender.pfx");
+#if NET9_0_OR_GREATER
+        using var certificate = X509CertificateLoader.LoadPkcs12FromFile(certificatePath, "sender123");
+#else
+        using var certificate = new X509Certificate2(certificatePath, "sender123");
+#endif
 
         return Convert.ToBase64String(certificate.Export(X509ContentType.Cert));
     }

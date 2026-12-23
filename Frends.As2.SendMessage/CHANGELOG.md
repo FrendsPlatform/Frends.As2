@@ -5,6 +5,7 @@
 ### Added
 
 - Added `FileType` parameter to the Input tab. Setting it to `Binary` sends the file as raw bytes, so binary files are no longer corrupted. The default `PlainText` keeps the previous behavior.
+- Update dependencies to latest versions to fix security vulnerabilities.
 
 ## [2.0.0] - 2026-12-03
 
