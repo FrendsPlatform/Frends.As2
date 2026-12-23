@@ -60,7 +60,7 @@ public static class TestSetup
     public static async Task<Input> CreateInput(byte[] data, string contentType, bool sign, bool encrypt)
     {
         var port = GetFreePort();
-        var prefix = $"http://localhost:{port}/";
+        var prefix = $"http://{IPAddress.Loopback}:{port}/";
         using var listener = new HttpListener();
         listener.Prefixes.Add(prefix);
         listener.Start();

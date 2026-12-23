@@ -1,4 +1,4 @@
-﻿namespace Frends.As2.ValidateAndParsePayload.Definitions;
+namespace Frends.As2.ValidateAndParsePayload.Definitions;
 
 /// <summary>
 /// Contains MDN (Message Disposition Notification) data generated after processing an AS2 message.
