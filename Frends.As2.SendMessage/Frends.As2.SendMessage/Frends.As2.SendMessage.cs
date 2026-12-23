@@ -89,10 +89,9 @@ public static class As2
                 as2.MDNOptions = string.Empty;
             }
 
-            if (!connection.EncryptMessage)
-            {
-                as2.EncryptionAlgorithm = string.Empty;
-            }
+            as2.EncryptionAlgorithm = connection.EncryptMessage
+                ? ToIpWorksAlgorithm(connection.EncryptionAlgorithm)
+                : string.Empty;
 
             as2.EDIData = new EDIData();
             as2.EDIData.EDIType = connection.ContentTypeHeader;
@@ -129,6 +128,19 @@ public static class As2
             return ex.Handle(options);
         }
     }
+
+    private static string ToIpWorksAlgorithm(EncryptionAlgorithm algorithm) => algorithm switch
+    {
+        EncryptionAlgorithm.AesCbc256 => "AESCBC256",
+        EncryptionAlgorithm.AesCbc192 => "AESCBC192",
+        EncryptionAlgorithm.AesCbc128 => "AESCBC128",
+        EncryptionAlgorithm.TripleDes => "3DES",
+        EncryptionAlgorithm.Des => "DES",
+        EncryptionAlgorithm.AesGcm256 => "AESGCM256",
+        EncryptionAlgorithm.AesGcm192 => "AESGCM192",
+        EncryptionAlgorithm.AesGcm128 => "AESGCM128",
+        _ => throw new ArgumentOutOfRangeException(nameof(algorithm), algorithm, "Unsupported encryption algorithm."),
+    };
 
     private static void ConfigureServerCertificateValidation(AS2Sender as2, Options options)
     {
