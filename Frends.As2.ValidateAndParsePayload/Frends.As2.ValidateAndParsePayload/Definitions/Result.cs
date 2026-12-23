@@ -1,4 +1,4 @@
-﻿namespace Frends.As2.ValidateAndParsePayload.Definitions;
+namespace Frends.As2.ValidateAndParsePayload.Definitions;
 
 /// <summary>
 /// Result of the task.
@@ -18,10 +18,18 @@ public class Result
     public Error Error { get; set; }
 
     /// <summary>
-    /// Decrypted/decompressed business data (EDI/XML/JSON).
+    /// Decrypted/decompressed business data (EDI/XML/JSON) as text.
+    /// Filled only when Options.PayloadType is Text, otherwise empty.
     /// </summary>
     /// <example>Test message</example>
     public string Payload { get; set; }
+
+    /// <summary>
+    /// Decrypted/decompressed business data as raw bytes.
+    /// Filled only when Options.PayloadType is Binary, otherwise empty.
+    /// </summary>
+    /// <example>[37, 80, 68, 70]</example>
+    public byte[] PayloadBytes { get; set; }
 
     /// <summary>
     /// AS2 sender identifier.

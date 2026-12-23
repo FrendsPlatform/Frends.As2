@@ -1,0 +1,32 @@
+name: SendMessage
+
+permissions:
+  contents: write
+
+on:
+  push:
+    paths:
+      - 'Frends.As2.SendMessage/**'
+      - '.github/workflows/SendMessage.yml'
+  workflow_dispatch:
+    inputs:
+      workflow_mode:
+        description: 'Workflow mode: "work" builds, tests and publishes to the TEST feed, "main" builds, tests, publishes to the MAIN feed and creates a GitHub release, "release" builds (tests are skipped), publishes to the MAIN feed and creates a GitHub release. "main" and "release" can be run only from the default branch.'
+        type: choice
+        required: true
+        default: work
+        options:
+          - work
+          - main
+          - release
+
+jobs:
+  pipeline:
+    uses: FrendsPlatform/FrendsTasks/.github/workflows/official_task_pipeline.yml@main
+    with:
+      use_frends_sources: true
+      workflow_mode: ${{ inputs.workflow_mode }}
+      os: lin
+      workdir: Frends.As2.SendMessage
+      pretest_command: docker compose -f Frends.As2.SendMessage.Tests/docker/docker-compose.yaml up -d
+    secrets: inherit

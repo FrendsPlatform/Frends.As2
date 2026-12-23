@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
+using Frends.As2.SendMessage.Attributes;
 
 namespace Frends.As2.SendMessage.Definitions;
 
@@ -28,6 +29,15 @@ public class Connection
     /// <example>true</example>
     [DefaultValue(false)]
     public bool EncryptMessage { get; set; }
+
+    /// <summary>
+    /// Algorithm used to encrypt the message.
+    /// </summary>
+    /// <example>AesCbc256</example>
+    [DefaultValue(EncryptionAlgorithm.AesCbc256)]
+    [UIHint(nameof(EncryptMessage), "", true)]
+    [RequiredIf(nameof(EncryptMessage), true)]
+    public EncryptionAlgorithm EncryptionAlgorithm { get; set; } = EncryptionAlgorithm.AesCbc256;
 
     /// <summary>
     /// Password for the sender certificate.

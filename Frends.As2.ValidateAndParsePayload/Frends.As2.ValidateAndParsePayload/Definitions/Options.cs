@@ -1,4 +1,4 @@
-﻿using System.ComponentModel;
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Frends.As2.ValidateAndParsePayload.Definitions;
@@ -8,6 +8,14 @@ namespace Frends.As2.ValidateAndParsePayload.Definitions;
 /// </summary>
 public class Options
 {
+    /// <summary>
+    /// Defines how the payload is returned: as text in Payload or as raw bytes in PayloadBytes.
+    /// Only one of them is filled. Use Binary for files such as images, archives or PDFs.
+    /// </summary>
+    /// <example>Text</example>
+    [DefaultValue(PayloadType.Text)]
+    public PayloadType PayloadType { get; set; } = PayloadType.Text;
+
     /// <summary>
     /// Whether to throw an error on failure.
     /// </summary>

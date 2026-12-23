@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Frends.As2.ValidateAndParsePayload.Definitions;
 
 namespace Frends.As2.ValidateAndParsePayload.Helpers;
