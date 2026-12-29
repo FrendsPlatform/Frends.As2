@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 using Frends.As2.SendMessage.Definitions;
@@ -19,6 +20,55 @@ public class IntegrationTests
             TestSetup.Options(),
             CancellationToken.None);
         Assert.That(result.Success, Is.True);
+    }
+
+    [Test]
+    public async Task ShouldSendPlainTextFileAsText()
+    {
+        var input = TestSetup.Input();
+        input.FileType = FileType.PlainText;
+
+        var result = await As2.SendMessage(input, TestSetup.Connection(), TestSetup.Options(), CancellationToken.None);
+
+        Assert.That(result.Success, Is.True, result.Error?.Message);
+        var received = await TestSetup.ReadReceivedFileAsync(result.MessageId);
+        Assert.That(received, Is.EqualTo(await File.ReadAllBytesAsync(input.MessageFilePath)));
+    }
+
+    [TestCase(false, false)]
+    [TestCase(true, true)]
+    [TestCase(true, false)]
+    [TestCase(false, true)]
+    public async Task ShouldSendBinaryFileUnchanged(bool sign, bool encrypt)
+    {
+        // Every byte value, repeated, so the content is not valid UTF-8 text.
+        var bytes = new byte[1024];
+        for (var i = 0; i < bytes.Length; i++) bytes[i] = (byte)(i % 256);
+
+        var path = Path.Combine(Path.GetTempPath(), $"{Guid.NewGuid()}.bin");
+        await File.WriteAllBytesAsync(path, bytes);
+
+        try
+        {
+            var input = TestSetup.Input();
+            input.MessageFilePath = path;
+            input.FileType = FileType.Binary;
+
+            var con = TestSetup.Connection();
+            con.ContentTypeHeader = "application/octet-stream";
+            con.SignMessage = sign;
+            con.EncryptMessage = encrypt;
+
+            var result = await As2.SendMessage(input, con, TestSetup.Options(), CancellationToken.None);
+
+            Assert.That(result.Success, Is.True, result.Error?.Message);
+            var received = await TestSetup.ReadReceivedFileAsync(result.MessageId);
+            Assert.That(received, Is.EqualTo(bytes));
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     [Test]

@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- Added `PayloadType` option (`Text` or `Binary`) and `PayloadBytes` result property, so binary payloads (e.g. PDF, images, archives) can be received without corruption.
+- update minor dependencies to latest versions to avoid vulnerabilities.
+
+### Changed
+
+- Only one of `Payload` and `PayloadBytes` is filled, depending on `Options.PayloadType`; the other one is null.
+
 ## [1.3.0] - 2026-12-03
 
 ### Added

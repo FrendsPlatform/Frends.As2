@@ -1,3 +1,4 @@
+using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 
 namespace Frends.As2.SendMessage.Definitions;
@@ -34,6 +35,14 @@ public class Input
     /// <example>C:\Document\message.txt</example>
     [DisplayFormat(DataFormatString = "Text")]
     public string MessageFilePath { get; set; }
+
+    /// <summary>
+    /// Defines whether the file is read as plain text or as binary data.
+    /// Use Binary for files such as images, archives or PDFs.
+    /// </summary>
+    /// <example>PlainText</example>
+    [DefaultValue(FileType.PlainText)]
+    public FileType FileType { get; set; } = FileType.PlainText;
 
     /// <summary>
     /// Optional additional HTTP headers to send with the AS2 message.
