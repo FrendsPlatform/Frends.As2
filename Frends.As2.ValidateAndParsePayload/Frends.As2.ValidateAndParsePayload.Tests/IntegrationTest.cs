@@ -28,7 +28,7 @@ public class IntegrationTest
 
         Assert.That(result.Success, Is.True);
         Assert.That(result.Payload, Is.EqualTo("This is a nice test message :)"));
-        Assert.That(result.PayloadBytes, Is.Empty);
+        Assert.That(result.PayloadBytes, Is.Null);
     }
 
     [TestCase(false)]
@@ -47,7 +47,7 @@ public class IntegrationTest
 
         Assert.That(result.Success, Is.True, result.Error?.Message);
         Assert.That(result.PayloadBytes, Is.EqualTo(data));
-        Assert.That(result.Payload, Is.Empty);
+        Assert.That(result.Payload, Is.Null);
     }
 
     [Test]
@@ -65,7 +65,7 @@ public class IntegrationTest
 
         Assert.That(result.Success, Is.True, result.Error?.Message);
         Assert.That(result.Payload, Is.EqualTo("Hello, wÃ¶rld"));
-        Assert.That(result.PayloadBytes, Is.Empty);
+        Assert.That(result.PayloadBytes, Is.Null);
     }
 
     [Test]
@@ -83,7 +83,7 @@ public class IntegrationTest
             CancellationToken.None);
 
         Assert.That(result.Success, Is.True, result.Error?.Message);
-        Assert.That(result.PayloadBytes, Is.Empty);
+        Assert.That(result.PayloadBytes, Is.Null);
         Assert.That(Encoding.UTF8.GetBytes(result.Payload), Is.Not.EqualTo(data));
     }
 

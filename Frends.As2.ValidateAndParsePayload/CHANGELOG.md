@@ -1,6 +1,6 @@
 # Changelog
 
-## [2.0.0] - 2026-12-23
+## [1.4.0] - 2026-12-23
 
 ### Added
 
@@ -9,7 +9,7 @@
 
 ### Changed
 
-- **[Breaking Change]** Only one of `Payload` and `PayloadBytes` is filled, depending on `Options.PayloadType`; the other one is empty. The default `Text` keeps `Payload` filled as before, but `Payload` is now an empty string instead of `null` when the message has no payload.
+- Only one of `Payload` and `PayloadBytes` is filled, depending on `Options.PayloadType`; the other one is null.
 
 ## [1.3.0] - 2026-12-03
 

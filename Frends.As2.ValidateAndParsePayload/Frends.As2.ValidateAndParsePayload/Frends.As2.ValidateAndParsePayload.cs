@@ -65,8 +65,8 @@ public static class As2
                 As2From = as2.AS2From,
                 As2To = as2.AS2To,
                 MessageId = as2.MessageId,
-                Payload = isBinary ? string.Empty : as2.EDIData?.Data ?? string.Empty,
-                PayloadBytes = isBinary ? as2.EDIData?.DataB ?? [] : [],
+                Payload = isBinary ? null : as2.EDIData?.Data,
+                PayloadBytes = isBinary ? as2.EDIData?.DataB : null,
                 MdnReceipt = new MdnData
                 {
                     Headers = as2.MDNReceipt.Headers,

@@ -19,14 +19,14 @@ public class Result
 
     /// <summary>
     /// Decrypted/decompressed business data (EDI/XML/JSON) as text.
-    /// Filled only when Options.PayloadType is Text, otherwise empty.
+    /// Filled only when Options.PayloadType is Text, otherwise null.
     /// </summary>
     /// <example>Test message</example>
     public string Payload { get; set; }
 
     /// <summary>
     /// Decrypted/decompressed business data as raw bytes.
-    /// Filled only when Options.PayloadType is Binary, otherwise empty.
+    /// Filled only when Options.PayloadType is Binary, otherwise null.
     /// </summary>
     /// <example>[37, 80, 68, 70]</example>
     public byte[] PayloadBytes { get; set; }
